@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rainier J. Laxamana | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #1e90ff;
+      --secondary: #00c6ff;
+      --bg: #f8f9fc;
+      --text: #333;
+      --card: #ffffff;
+      --border: #e0e0e0;
+      --shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card: #16213e;
+      --border: #2a3b5f;
+      --shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { 
+      font-family:'Poppins',sans-serif; 
+      background:var(--bg); 
+      color:var(--text); 
+      line-height:1.7; 
+      transition:0.4s;
+    }
+    .container { max-width:1000px; margin:30px auto; padding:0 15px; }
+
+    /* Header */
+    header {
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
+      color:#fff; 
+      text-align:center; 
+      padding:50px 20px; 
+      border-radius:20px; 
+      margin-bottom:30px;
+      position:relative;
+      overflow:hidden;
+    }
+    .profile-img {
+      width:150px; height:150px; border-radius:50%; border:6px solid #fff;
+      object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 { font-size:2.5rem; margin:15px 0 8px; }
+    .tagline { font-weight:300; opacity:0.9; }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position:absolute; top:20px; right:20px; background:#fff; color:#333;
+      border:none; width:50px; height:50px; border-radius:50%; cursor:pointer;
+      font-size:1.3rem; box-shadow:0 4px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+    .theme-toggle:hover { transform:scale(1.1); }
+
+    /* Sections */
+    .section {
+      background:var(--card); 
+      padding:30px; 
+      border-radius:15px; 
+      margin-bottom:25px;
+      box-shadow:var(--shadow);
+      opacity:0; transform:translateY(20px);
+      animation:fadeIn 0.6s forwards;
+    }
+    @keyframes fadeIn { to { opacity:1; transform:translateY(0); } }
+    h2 {
+      color:var(--primary); 
+      font-size:1.6rem; 
+      margin-bottom:20px; 
+      position:relative; 
+      padding-bottom:10px;
+    }
+    h2::after {
+      content:''; position:absolute; bottom:0; left:0; width:60px; height:4px;
+      background:var(--primary); border-radius:2px;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display:grid; 
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); 
+      gap:15px;
+    }
+    .info-card {
+      background:#f8f9ff; 
+      padding:15px; 
+      border-radius:10px; 
+      border-left:4px solid var(--primary);
+      font-size:0.95rem;
+    }
+    .info-card strong { color:var(--primary); }
+
+    /* Objective */
+    .objective {
+      background:linear-gradient(135deg, #eef5ff, #f0f8ff);
+      padding:20px; border-radius:12px; font-style:italic; color:#444;
+      border:1px solid #d0e8ff;
+    }
+
+    /* Education */
+    .edu-item {
+      padding:15px 0; border-bottom:1px dashed var(--border);
+    }
+    .edu-item:last-child { border:none; }
+    .edu-item strong { color:var(--primary); }
+
+    /* Certificates */
+    .cert-grid {
+      display:grid; 
+      grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); 
+      gap:20px; 
+      margin-top:20px;
+    }
+    .cert-card {
+      background:var(--card); 
+      border:2px solid var(--border); 
+      border-radius:12px; 
+      overflow:hidden;
+      transition:0.3s; 
+      text-align:center;
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    }
+    .cert-card:hover {
+      transform:translateY(-8px); 
+      box-shadow:0 15px 30px rgba(0,0,0,0.15);
+      border-color:var(--primary);
+    }
+    .cert-card img {
+      width:100%; height:140px; object-fit:contain; background:#fff; padding:10px;
+    }
+    .cert-card p {
+      padding:12px; font-size:0.9rem; font-weight:600; color:var(--text);
+    }
+
+    /* Footer */
+    footer {
+      text-align:center; 
+      padding:25px; 
+      background:var(--primary); 
+      color:#fff; 
+      border-radius:15px; 
+      font-size:0.9rem;
+      margin-top:30px;
+    }
+
+    /* Responsive */
+    @media (max-width:768px) {
+      h1 { font-size:2rem; }
+      .profile-img { width:120px; height:120px; }
+      .section { padding:20px; }
+      .info-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <i class="fas fa-moon"></i>
+    </button>
+    <img src="6.png" alt="Rainier Laxamana" class="profile-img">
+    <h1>RAINIER J. LAXAMANA</h1>
+    <p class="tagline">BS Information Systems | Web Developer | Problem Solver</p>
+  </header>
+
+  <!-- Personal Info -->
+  <div class="section" style="animation-delay:0.1s;">
+    <h2>Personal Information</h2>
+    <div class="info-grid">
+      <div class="info-card"><strong>Date of Birth:</strong> November 27, 2003</div>
+      <div class="info-card"><strong>Age:</strong> 21 years old</div>
+      <div class="info-card"><strong>Gender:</strong> Male</div>
+      <div class="info-card"><strong>Civil Status:</strong> Single</div>
+      <div class="info-card"><strong>Height:</strong> 5'9"</div>
+      <div class="info-card"><strong>Weight:</strong> 75kg</div>
+      <div class="info-card"><strong>Phone:</strong> (+63) 907-597-3868</div>
+      <div class="info-card"><strong>Email:</strong> rainierlaxamana@gmail.com</div>
+      <div class="info-card"><strong>Address:</strong> Zone 2 Becuran, Santa Rita, Pampanga</div>
+    </div>
+  </div>
+
+  <!-- Objective -->
+  <div class="section" style="animation-delay:0.2s;">
+    <h2>Career Objective</h2>
+    <p class="objective">
+      I am seeking a company where the values are growth and development, where I can learn new things, adapt, and become productive.
+    </p>
+  </div>
+
+  <!-- Education -->
+  <div class="section" style="animation-delay:0.3s;">
+    <h2>Educational Background</h2>
+    <div class="edu-item">
+      <strong>Bachelor of Science in Information Systems</strong><br>
+      <em>Santa Rita College of Pampanga</em> • 2025 – Present
+    </div>
+    <div class="edu-item">
+      <strong>Becuran National High School</strong><br>
+      <em>Santa Rita, Pampanga</em> • 2021 – 2022
+    </div>
+    <div class="edu-item">
+      <strong>Becuran Elementary School</strong><br>
+      <em>Santa Rita, Pampanga</em> • 2015 – 2016
+    </div>
+  </div>
+
+  <!-- Certificates -->
+  <div class="section" style="animation-delay:0.4s;">
+    <h2>Certificates & Achievements</h2>
+    <div class="cert-grid">
+      <!-- PALITAN MO ITO NG TOTOO MO -->
+      <div class="cert-card">
+        <img src="1.jpg" alt="Certificate 1">
+        <p>Certificate of Completion</p>
+      </div>
+      <div class="cert-card">
+        <img src="2.jpg" alt="Certificate 2">
+        <p>Web Development Bootcamp</p>
+      </div>
+      <div class="cert-card">
+        <img src="3.jpg" alt="Certificate 3">
+        <p>Python for Data Science</p>
+      </div>
+      <div class="cert-card">
+        <img src="4.jpg" alt="Certificate 4">
+        <p>Cybersecurity Essentials</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Highlight -->
+  <div class="section" style="animation-delay:0.5s;">
+    <h2>Featured Project</h2>
+    <div style="text-align:center; padding:20px; background:#eef5ff; border-radius:12px;">
+      <h3 style="color:var(--primary); margin-bottom:10px;">Donelink WiFi Login System</h3>
+      <p>A Converge-like captive portal for secure WiFi access with user authentication, bandwidth control, and admin dashboard.</p>
+      <a href="https://your-donelink-live-link.com" target="_blank" style="display:inline-block; margin-top:15px; padding:10px 25px; background:var(--primary); color:#fff; text-decoration:none; border-radius:50px; font-weight:600;">
+        Live Demo
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Rainier J. Laxamana | Santa Rita College of Pampanga | All Rights Reserved
+  </footer>
+</div>
+
+<script>
+  // Theme Toggle
+  function toggleTheme() {
+    const body = document.body;
+    const current = body.getAttribute('data-theme');
+    const newTheme = current === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.querySelector('.theme-toggle i').classList.toggle('fa-moon');
+    document.querySelector('.theme-toggle i').classList.toggle('fa-sun');
+  }
+
+  // Load saved theme
+  window.onload = () => {
+    const saved = localStorage.getItem('theme') || 'light';
+    document.body.setAttribute('data-theme', saved);
+    if (saved === 'dark') {
+      document.querySelector('.theme-toggle i').classList.replace('fa-moon', 'fa-sun');
+    }
+  };
+</script>
+
+</body>
+</html>
